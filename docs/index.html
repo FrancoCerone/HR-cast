@@ -432,6 +432,33 @@
     }
     .device-note a { color: var(--accent); }
 
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.2rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.05rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .video-meta a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .video-meta a:hover { text-decoration: underline; }
+
     .calc {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -504,6 +531,7 @@
     <nav class="nav-links" aria-label="Sezioni">
       <a href="#sala">Sala</a>
       <a href="#percorso">Percorso</a>
+      <a href="#guida">Guida</a>
       <a href="#dispositivi">Dispositivi</a>
       <a href="#privacy">Privacy</a>
       <a href="#sforzo">Sforzo</a>
@@ -521,6 +549,7 @@
         <div class="cta">
           <a class="btn btn-yellow" href="#sala">Apri la sala</a>
           <a class="btn btn-ghost" href="#percorso">Come entra un allievo</a>
+          <a class="btn btn-ghost" href="#guida">Guarda la guida</a>
           <a class="btn btn-ghost" href="#dispositivi">Fasce e orologi</a>
         </div>
         <p class="fine">Uso sperimentale, non clinico. La sala qui sotto è una simulazione delle stesse zone e delle stesse formule del prodotto vero.</p>
@@ -583,6 +612,24 @@
             <h3>Il gruppo prende forma</h3>
             <p>Zone, intensità e calorie si aggiornano insieme, solo per chi ha pubblicato. La lezione condivisa si può registrare e riaprire.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guida">
+      <div class="wrap">
+        <p class="kicker">Guida per gli allievi</p>
+        <h2>Come collegare fascia o orologio.</h2>
+        <p class="sub">Il video mostra i passaggi: scaricare HypeRate, dare i permessi, avviare il monitoraggio e aprire il link della sala. Con Apple Watch si preme Start sull’orologio. Con la fascia si preme Start sul telefono.</p>
+        <div class="video-card">
+          <video controls playsinline preload="metadata" poster="tutorial/slide-01.png" aria-label="Guida video: come collegare fascia o orologio a HRcast">
+            <source src="come-funziona.mp4" type="video/mp4" />
+            Il tuo browser non riproduce il video. <a href="come-funziona.mp4">Scarica la guida</a>.
+          </video>
+          <div class="video-meta">
+            <span>Circa 2 minuti, senza audio. Si può mettere in pausa e riguardare un passaggio.</span>
+            <a href="come-funziona.mp4" download>Scarica il video</a>
+          </div>
         </div>
       </div>
     </section>
