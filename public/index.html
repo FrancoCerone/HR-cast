@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HRcast — Coach</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <script src="/socket.io/socket.io.js"></script>
@@ -93,7 +96,14 @@
     body.chrome-top-open .top {
       transform: translateY(0);
     }
-    .brand-wrap { display: flex; align-items: baseline; gap: 0.65rem; min-width: 0; }
+    .brand-wrap { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+    .brand-logo {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.42rem;
+      flex-shrink: 0;
+      display: block;
+    }
     .brand {
       font-family: "Bebas Neue", sans-serif;
       font-size: clamp(1.55rem, 3.2vw, 1.9rem);
@@ -1656,6 +1666,7 @@
 
   <header class="top" id="chromeTop">
     <div class="brand-wrap">
+      <img class="brand-logo" src="/logo.png" alt="" width="30" height="30" />
       <div class="brand">HR<span>cast</span></div>
       <p class="brand-sub">Sala · battito live</p>
     </div>

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HRcast — allenamento condiviso</title>
   <meta name="description" content="HRcast aggrega lo sforzo di chi si allena insieme. Dal telefono ognuno decide se pubblicare i propri dati nel gruppo o tenerli solo per sé." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0e10'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='13' fill='%23f5d000'%3EHR%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
@@ -69,11 +71,20 @@
       border-bottom: 1px solid var(--line);
     }
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-family: "Bebas Neue", Impact, sans-serif;
       font-size: 1.7rem;
       letter-spacing: 0.08em;
       text-decoration: none;
       line-height: 1;
+    }
+    .logo img {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 0.4rem;
+      display: block;
     }
     .logo span { color: var(--accent); }
     .nav-links {
@@ -353,6 +364,74 @@
     svg.chart { width: 100%; height: auto; display: block; }
     .range-row { margin-top: 0.8rem; }
 
+    .updated {
+      display: inline-block;
+      margin: 0 0 1.2rem;
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .device-group { margin-top: 1.7rem; }
+    .device-group h3 {
+      margin: 0 0 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .devices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+    .device {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.1rem 1.1rem 1.15rem;
+    }
+    .device .tag {
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .device h4 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .device p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; flex: 1; }
+    .device .price { margin: 0.75rem 0 0.85rem; font-weight: 700; }
+    .device .buy {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .device .buy:hover { filter: brightness(1.05); }
+    .device .buys { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .device-note {
+      margin: 1.3rem 0 0;
+      max-width: 46rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .device-note a { color: var(--accent); }
+
     .calc {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -408,11 +487,12 @@
     @media (max-width: 900px) {
       .nav-links { display: none; }
       .hero, .split, .steps, .calc, .join { grid-template-columns: 1fr; }
+      .devices { grid-template-columns: 1fr 1fr; }
       .hero { padding-top: 2.2rem; }
       .grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 560px) {
-      .grid, .fields { grid-template-columns: 1fr; }
+      .grid, .fields, .devices { grid-template-columns: 1fr; }
       .nav { padding-inline: 1rem; }
     }
   </style>
@@ -420,10 +500,11 @@
 <body>
   <a class="skip" href="#sala">Vai alla sala</a>
   <header class="nav">
-    <a class="logo" href="#top">HR<span>CAST</span></a>
+    <a class="logo" href="#top"><img src="logo.png" alt="" width="27" height="27" />HR<span>CAST</span></a>
     <nav class="nav-links" aria-label="Sezioni">
       <a href="#sala">Sala</a>
       <a href="#percorso">Percorso</a>
+      <a href="#dispositivi">Dispositivi</a>
       <a href="#privacy">Privacy</a>
       <a href="#sforzo">Sforzo</a>
       <a href="#prova">Prova</a>
@@ -440,6 +521,7 @@
         <div class="cta">
           <a class="btn btn-yellow" href="#sala">Apri la sala</a>
           <a class="btn btn-ghost" href="#percorso">Come entra un allievo</a>
+          <a class="btn btn-ghost" href="#dispositivi">Fasce e orologi</a>
         </div>
         <p class="fine">Uso sperimentale, non clinico. La sala qui sotto è una simulazione delle stesse zone e delle stesse formule del prodotto vero.</p>
       </div>
@@ -502,6 +584,108 @@
             <p>Zone, intensità e calorie si aggiornano insieme, solo per chi ha pubblicato. La lezione condivisa si può registrare e riaprire.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="dispositivi">
+      <div class="wrap">
+        <p class="kicker">Cosa serve all’allievo</p>
+        <h2>Fasce e orologi compatibili.</h2>
+        <p class="sub">HRcast riceve il battito da HypeRate. Va bene una fascia cardio Bluetooth, un bracciale o un orologio che trasmetta la frequenza cardiaca. In sala la fascia resta la scelta più stabile.</p>
+        <p class="updated">Aggiornata al 22/12/2026</p>
+
+        <div class="device-group">
+          <h3>Fasce cardio consigliate</h3>
+          <div class="devices">
+            <article class="device">
+              <p class="tag">Economica</p>
+              <h4>Magene H303</h4>
+              <p>Fascia Bluetooth e ANT+. Già usata come fallback in HRcast. Indossala umida prima di collegarla.</p>
+              <p class="price">Circa 27 €</p>
+              <a class="buy" href="https://www.amazon.it/dp/B09FPFRX63" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Lista HypeRate</p>
+              <h4>CooSpo H808S</h4>
+              <p>Fascia Bluetooth e ANT+, in elenco ufficiale HypeRate. Buon compromesso per un gruppo di allievi.</p>
+              <p class="price">Circa 37 €</p>
+              <a class="buy" href="https://www.amazon.it/Monitor-Bluetooth-Waterproof-Compatible-CoospoRide/dp/B07SFTNXSD" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Polar</p>
+              <h4>Polar H9</h4>
+              <p>Sensore Polar più accessibile. Bluetooth e ANT+, adatta a lezioni ripetute in sala.</p>
+              <p class="price">Da circa 50 €</p>
+              <a class="buy" href="https://www.amazon.it/-/en/Polar-H9-Heart-Rate-Sensor/dp/B08411CZYL" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Più precisa</p>
+              <h4>Polar H10</h4>
+              <p>Riferimento per precisione. Scegli la taglia in base al torace: XS-S 62–74 cm, M-XXL 75–115 cm.</p>
+              <p class="price">Circa 72–80 €</p>
+              <div class="buys">
+                <a class="buy" href="https://www.amazon.it/Polar-Frequenza-Trasmissione-Bluetooth-Impermeabile/dp/B07PM565W2" target="_blank" rel="noopener noreferrer">XS-S</a>
+                <a class="buy" href="https://www.amazon.it/dp/B07PM54P4N" target="_blank" rel="noopener noreferrer">M-XXL</a>
+              </div>
+            </article>
+            <article class="device">
+              <p class="tag">Braccio</p>
+              <h4>Polar Verity Sense</h4>
+              <p>Sensore ottico da braccio, se la fascia sul petto dà fastidio. Bluetooth e ANT+.</p>
+              <p class="price">Circa 90–100 €</p>
+              <a class="buy" href="https://www.amazon.it/-/en/Polar-Verity-Bluetooth-Optical-Sensor/dp/B08TRGNGF6" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="device-group">
+          <h3>Orologi e bracciali</h3>
+          <div class="devices">
+            <article class="device">
+              <p class="tag">Apple</p>
+              <h4>Apple Watch</h4>
+              <p>Series 3–10, SE e Ultra. Serve un iPhone e l’app HypeRate. Utile se l’allievo lo ha già.</p>
+              <p class="price">SE di seconda generazione</p>
+              <a class="buy" href="https://www.amazon.it/Apple-Watch-Smartwatch-Aluminium-Midnight/dp/B0DGJDRD6X" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Garmin</p>
+              <h4>Forerunner 55</h4>
+              <p>Orologio sportivo con broadcast del battito. In lezione va attivato “Trasmetti frequenza cardiaca”.</p>
+              <p class="price">Circa 110 €</p>
+              <a class="buy" href="https://www.amazon.it/Garmin-Forerunner-allenamento-Allenamenti-personalizzati/dp/B0953X73TP" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Garmin</p>
+              <h4>Forerunner 165</h4>
+              <p>Stesso percorso del 55, con schermo AMOLED. Anche qui il broadcast va acceso prima di entrare in sala.</p>
+              <p class="price">Da circa 200 €</p>
+              <a class="buy" href="https://www.amazon.it/dp/B0CT3SGHXL" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Amazfit</p>
+              <h4>Amazfit Bip 6</h4>
+              <p>Compatibile con Heart Rate Push, su Zepp OS 3.0 o successivo. A volte il battito esce solo durante un allenamento.</p>
+              <p class="price">Controlla il prezzo in pagina</p>
+              <a class="buy" href="https://www.amazon.it/-/en/Amazfit-Smartwatch-Battery-Bluetooth-Waterproof/dp/B0DYP9R6YT" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Sperimentale</p>
+              <h4>Xiaomi Smart Band 10</h4>
+              <p>HypeRate la indica come sperimentale. Per la lezione è più sicuro usare una fascia cardio.</p>
+              <p class="price">Circa 50 €</p>
+              <a class="buy" href="https://www.amazon.it/-/en/Fitness-Tracker-Charging-Professional-Warranty/dp/B0DYF82545" target="_blank" rel="noopener noreferrer">Acquista su Amazon</a>
+            </article>
+            <article class="device">
+              <p class="tag">Wear OS</p>
+              <h4>Galaxy Watch / Pixel Watch</h4>
+              <p>Orologi Wear OS con Android 7 o successivo. Serve l’app HypeRate sul telefono Android.</p>
+              <p class="price">Se l’allievo lo ha già</p>
+            </article>
+          </div>
+        </div>
+
+        <p class="device-note">I prezzi sono indicativi e possono cambiare. Funziona anche un’altra fascia o un altro sensore che trasmetta il battito con il profilo Bluetooth standard. Elenco ufficiale: <a href="https://www.hyperate.io/supported-devices" target="_blank" rel="noopener noreferrer">dispositivi supportati da HypeRate</a>.</p>
       </div>
     </section>
 
